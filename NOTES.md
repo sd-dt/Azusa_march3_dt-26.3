@@ -101,3 +101,8 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 已确认存在于三处：实例 `mods\stickwood-1.0.0-263.jar`(1,461 B)、导出树 `D:\pack-export\head` 的 ledger、1.0.2 mrpack 的 `overrides/mods/stickwood-1.0.0-263.jar`(1,461 B)。
 - 发版时**不要**移除它：它同时充当「包完整性哨兵」，缺失时用户会立刻看到同步异常。
 - 两份产物：`D:\1sd_dt\packs\_deploy\stickwood\stickwood-1.0.0-263.jar` 与 `-12111.jar`（各 1,461 B），源码在 `D:\1sd_dt\packs\_tmp\stickwood\`。
+## mrpack 打包缺陷记录（2026-12-12）
+`build.ps1` 曾写 `path = $f.path`，而 Modrinth `POST /v2/version_files` 返回的文件项字段名是 `filename`（无 `path`），导致 `modrinth.index.json` 的 125 条平台文件全部 `"path": null`。PCL 安装时报：
+`Modrinth 整合包安装失败 → 下载额外文件失败 → 下载初始化失败 → 请输入含文件名的完整文件路径`（`System.ArgumentException`，`PCL.ModNet.LoaderDownload._Lambda$__13-2`）。
+影响版本：1.0.0 / 1.0.1 / 1.0.2；修复版本：1.0.3（`path = "mods/" + filename`，125 条全部非空、唯一、无重复）。
+自查命令：解包后读 `modrinth.index.json`，检查 `files[].path` 是否为空、是否唯一、basename 是否与 `downloads` 末端一致。

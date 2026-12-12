@@ -22,7 +22,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 ## 怎么装
 
-1. 在 Release 里下载 **`Azusa_march3_dt-26.3-1.0.2.mrpack`**（**必须 1.0.1 及以上**，1.0.0 不含自动同步）
+1. 在 Release 里下载 **`Azusa_march3_dt-26.3-1.0.3.mrpack`**（**必须 1.0.1 及以上**，1.0.0 不含自动同步）
 2. Prism Launcher / MultiMC / ATLauncher：直接「导入整合包」
    PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」
 3. 启动一次，日志里应能看到 `[stickwood] 棍木 1.0.0 已加载`
@@ -43,7 +43,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 2. `automodpack\automodpack-bootstrap.json` → 你的实例 `automodpack\`（没有就新建，注意是「实例根/automodpack/」）
 3. 启动游戏，模组会读一次该文件并自动删除，然后按 `https://sd-dt.github.io` 上的清单同步整合包
 
-`automodpack-bootstrap.json` 必须同时有 `origin`、`endpoint`、`modpackId`、`connectionMode`；只有 `origin` 时它只记一条服务器、不会选中整合包（1.0.1 的坑，1.0.2 已修）。
+`automodpack-bootstrap.json` 必须同时有 `origin`、`endpoint`、`modpackId`、`connectionMode`；只有 `origin` 时它只记一条服务器、不会选中整合包（1.0.1 的坑，1.0.3 已修）。
 ## 自测：确认自动同步在工作
 
 `棍木（stickwood）` 是**常驻自测模组，永久留在包体里**：它除了在日志里打一行
