@@ -95,3 +95,9 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 端口：`AddressHelpers.parseStrict` 不写端口默认 25565，静态站必须显式写 `:443`
 - 导入成功后文件自动删除；`*.exported.json`（`host bootstrap pin` 的产物）**不会被读**
 - 应用更新时若文件被运行中的游戏占用，会启动 detached update helper 等游戏退出后应用；此时提示「重启游戏后即可游玩」
+## 棍木 stickwood：常驻自测模组
+
+- 定位：整合包内置的**自测用空模组**，永久随包发布，用户删掉它就能验证自动同步是否生效（被删 → 启动取回 → 退出应用 → 回来）。
+- 已确认存在于三处：实例 `mods\stickwood-1.0.0-263.jar`(1,461 B)、导出树 `D:\pack-export\head` 的 ledger、1.0.2 mrpack 的 `overrides/mods/stickwood-1.0.0-263.jar`(1,461 B)。
+- 发版时**不要**移除它：它同时充当「包完整性哨兵」，缺失时用户会立刻看到同步异常。
+- 两份产物：`D:\1sd_dt\packs\_deploy\stickwood\stickwood-1.0.0-263.jar` 与 `-12111.jar`（各 1,461 B），源码在 `D:\1sd_dt\packs\_tmp\stickwood\`。

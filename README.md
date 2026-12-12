@@ -44,6 +44,24 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 3. 启动游戏，模组会读一次该文件并自动删除，然后按 `https://sd-dt.github.io` 上的清单同步整合包
 
 `automodpack-bootstrap.json` 必须同时有 `origin`、`endpoint`、`modpackId`、`connectionMode`；只有 `origin` 时它只记一条服务器、不会选中整合包（1.0.1 的坑，1.0.2 已修）。
+## 自测：确认自动同步在工作
+
+`棍木（stickwood）` 是**常驻自测模组，永久留在包体里**：它除了在日志里打一行
+
+```
+[stickwood] 棍木 1.0.0 已加载 —— 本模组只会输出这一行，没有任何游戏内容
+```
+
+以外什么都不做，专门用来验证自动同步。
+
+自测四步：
+
+1. 打开实例目录 `mods\`，把 `stickwood-1.0.0-263.jar`（1.21.11 版是 `-12111.jar`）删掉或改名成 `.disabled`
+2. 启动游戏 —— 启动阶段会自动从站点取回它，并提示「整合包更新已就绪，重启游戏后即可游玩」
+3. 退出游戏（更新会在退出后应用，通常几秒）
+4. 再看 `mods\`：`stickwood-1.0.0-263.jar` 回来了，日志里有上面那行 → 同步链路正常
+
+如果第 4 步没回来：先看 `实例\automodpack\client\data\` 里有没有 `known-hosts.json`（没有就是没选中整合包 → bootstrap 里缺 `endpoint`/`modpackId`/`connectionMode`），再看 `实例\automodpack\helper\last-helper-run.log` 有没有 `RESULT: OK`。
 ## 自动同步（已上线）
 
 静态托管站点：**https://sd-dt.github.io**
