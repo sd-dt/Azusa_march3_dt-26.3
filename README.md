@@ -61,7 +61,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | 文件 | 说明 |
 |---|---|
 | `modrinth.index.json` | Modrinth 格式清单（`files: []`，零 CDN 下载项） |
-| Release 附件 | `v0.1.8` 完整包（`overrides/` 含 153 个模组 + config + 材质包 + 光影 + `options.txt`） |
+| Release 附件 | `v0.1.9` 完整包（`overrides/` 含 152 个模组 + config + 材质包 + 光影 + `options.txt`） |
 
 ## 版本
 
