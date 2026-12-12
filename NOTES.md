@@ -84,3 +84,14 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - PowerShell 5.1 的 `Get-Content -Raw` 默认按 GBK 解码 UTF-8 中文，`-match '中文'` 会误判为「没匹配」→ 一律用 `[System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)`
 - Contributors 侧栏是缓存接口，刚推完可能还只显示旧数据，等几分钟到一小时；别据此判断失败
 - 数字 id 是**账号** id，不是仓库 id，也不是 commit 的 author id
+## AutoModpack bootstrap 契约（2026-12-12 实测）
+
+`实例根\automodpack\automodpack-bootstrap.json` 的字段与行为（javap rc.8 得出，日志验证）：
+
+- 字段：`origin`、`endpoint`、`modpackId`、`connectionMode`、`secret`、`serverName`、`fingerprint`
+- `BootstrapConfig.validate()`：`endpoint` 必须配 `modpackId` + `connectionMode`；否则抛 `Bootstrap endpoint requires a valid modpackId / requires connectionMode`
+- `BootstrapConfig$Validated.installsModpack()` 等价于 `endpoint != null` —— **只写 origin 时它只往 servers.dat 记一条服务器、然后删掉 bootstrap 文件，不会选整合包**，于是启动时 `self-check CONTINUE` 什么都不做（1.0.1 就是这个坑）
+- `connectionMode` 取值：`HOLEPUNCH` / `MAGIC` / `HTTP`（静态站用 `HTTP`）
+- 端口：`AddressHelpers.parseStrict` 不写端口默认 25565，静态站必须显式写 `:443`
+- 导入成功后文件自动删除；`*.exported.json`（`host bootstrap pin` 的产物）**不会被读**
+- 应用更新时若文件被运行中的游戏占用，会启动 detached update helper 等游戏退出后应用；此时提示「重启游戏后即可游玩」
