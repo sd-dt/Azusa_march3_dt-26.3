@@ -22,10 +22,11 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 ## 怎么装
 
-1. 在 Release 里下载 `Azusa_march3_dt-26.3-1.0.0.mrpack`
+1. 在 Release 里下载 **`Azusa_march3_dt-26.3-1.0.1.mrpack`**（**必须 1.0.1 及以上**，1.0.0 不含自动同步）
 2. Prism Launcher / MultiMC / ATLauncher：直接「导入整合包」
    PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」
 3. 启动一次，日志里应能看到 `[stickwood] 棍木 1.0.0 已加载`
+4. 1.0.1 起**装完即自动同步**：包内已带 AutoModpack 与 utomodpack/automodpack-bootstrap.json，首次启动自动连 https://sd-dt.github.io 拉清单，之后每次启动增量更新。若提示需要重启，重启一次即成
 
 ## 目录说明
 
@@ -79,3 +80,4 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | 版本 | 日期 | 说明 |
 |---|---|---|
 | 1.0.0 | 2026-12-12 | 首个基准包，153 模组，含棍木 1.0.0 |
+| 1.0.1 | 2026-12-12 | 内置 AutoModpack + bootstrap，开箱自动同步；模组内容与 1.0.0 相同 |
