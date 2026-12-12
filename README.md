@@ -22,7 +22,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 ## 怎么装
 
-1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.5.mrpack`**（487.7 MB，**完整包**：153 个模组 + config + 材质包 + 光影全部内置，安装后不再联网拉模组）
+1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.6.mrpack`**（545.2 MB，**完全离线完整包**：153 个模组 + config + 材质包 + 光影全部内置，安装后不再联网拉模组）
    - 整合包内 `files: []`，不含任何 CDN 下载项，PCL 只需要下载这一个文件
    - 包内自带 AutoModpack 与 bootstrap，装完即可自动同步
 2. Prism Launcher / MultiMC / ATLauncher：直接「导入整合包」
@@ -35,7 +35,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | 文件 | 说明 |
 |---|---|
 | `modrinth.index.json` | Modrinth 格式清单（`files: []`，零 CDN 下载项） |
-| Release 附件 | `v0.1.5` 完整包（`overrides/` 含 153 个模组 + config + 材质包 + 光影 + options.txt） |
+| Release 附件 | `v0.1.6` 完整包（`overrides/` 含 153 个模组 + config + 材质包 + 光影 + options.txt） |
 
 ## 只想补同步功能？（PlayerKit）
 
@@ -108,4 +108,4 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| 0.1.5 | 2026-12-12 | **当前版本 · 完整包**（487.7 MB）。153 个模组 + config + 材质包 + 光影全部内置，`files: []` 零 CDN 下载项；**内置 MuoniumPlayer 的 Skija 原生库**（`config/muonium/native/skija/windows/x64/`），首次启动即正常渲染、无需「重启游戏生效」；自带 AutoModpack + bootstrap，装完即可自动更新模组 |
+| 0.1.6 | 2026-12-12 | **当前版本 · 完整包**（545.2 MB）。153 个模组 + config + 材质包 + 光影全部内置，`files: []` 零 CDN 下载项；**内置 MuoniumPlayer 全部原生件**（Skija 渲染库 `config/muonium/native/skija/`、点歌后端 `qishui-backend/`、完整字体 `fonts/`、LX 转译器 `libs/`、SMTC `smtc/`），首次启动即正常渲染、无需「重启游戏生效」、也不联网拉这些大件；自带 AutoModpack + bootstrap，装完即可自动更新模组 |

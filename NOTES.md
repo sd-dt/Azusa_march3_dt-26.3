@@ -128,3 +128,14 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 效果：首次启动 `[MuoniumPlayer/SkijaNatives] 原生库最终走通：伴生包候选 windows/x64 · skija.dll · 0.143.17` 直接命中，不再需要二次重启，也不依赖玩家机联网拉伴生包。
 - 体积：0.1.4 → 0.1.5 增加 23.3 MB（477.7 MB → 487.7 MB），条目 703 → 710。
 - SHA256 `D3342461465E03D01021A36CF7DAD7D7F46676151ADB2F0E6203A405A1EEBB22`。
+## 0.1.6：MuoniumPlayer 全部原生件内置（完全离线）
+- 动机：玩家要求「下载即用」，不要模组启动后再联网补件、更不能靠外部工具修。
+- 内置内容（全部来自已在本机跑通的实例，逐一确认可用）：
+  - `config/muonium/native/skija/` 22.3 MB —— `windows/x64/skija.dll` 12,866,048 B、`icudtl.dat` 10,468,208 B、`skija.version` 8 B + 4 个 LICENSE/NOTICE
+  - `config/muonium/qishui-backend/` 91.6 MB / 14 文件 —— `qishui-backend.exe` 86,958,080 B、`metasecml.dll` 8,836,368 B、`server.mjs` 27,388 B、`bdms.node` 164,216 B、`start.bat`、`config.json`、`README.txt` 等（**已排除** `cache/` 与 `backend.log`）
+  - `config/muonium/fonts/` 11.8 MB —— `notosanskr_bold.ttf` / `notosanskr_regular.ttf`
+  - `config/muonium/libs/` 13.1 MB —— `closure-compiler-v20240317.jar`
+  - `config/muonium/smtc/` 0.1 MB —— `MuoniumSmtcWatcher.exe` / `.build` / `.cs`
+- 体积：0.1.5 → 0.1.6：487.7 MB → **545.2 MB**（条目 710 → 730），压缩后净增 57.5 MB。
+- 校验：`config` 561 文件、`mods` 153、`resourcepacks` 11、`shaderpacks` 1；包内无 `backend.log`、无 `cache/` 残留。
+- SHA256 `1C62CD0777311CD31A719E20A8CD35FA33B8F42A06AB316A8F6A792B9699E2E2`。
