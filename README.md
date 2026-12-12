@@ -20,13 +20,43 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于验证�
 | `modrinth.index.json` | Modrinth 格式清单（125 个平台模组的 sha1/sha512 + 下载地址），可直接与上游对比 diff |
 | Release 附件 | 完整 `.mrpack`（含 `overrides/`：config、resourcepacks、shaderpacks、options.txt、28 个非平台模组） |
 
-## 自动同步
+## 自动同步（已上线）
 
-本仓库是**手动分发基准**。自动同步走 AutoModpack 静态托管：
+静态托管站点：**https://sd-dt.github.io**
 
-1. 在装了 AutoModpack 的实例里生成导出树（`head` / `journal` / `objects`）
-2. 上传到 `https://sd-dt.github.io` 站点根（AutoModpack 客户端只认域名根的 `/head`、`/journal`、`/objects/<sha1>`）
-3. 玩家放一次 `automodpack/automodpack-bootstrap.json`，之后每次启动自动增量更新
+- `https://sd-dt.github.io/head` — 版本指针（当前 `contentToken` / `journalHead`）
+- `https://sd-dt.github.io/journal` — 变更日志
+- `https://sd-dt.github.io/objects/<sha1>` — 内容寻址文件（25 个自制模组，平台源模组直接从 Modrinth/CurseForge 拉）
+
+### 玩家首次安装（只做一次）
+
+1. 把 `automodpack-5.0.0-rc.8.jar` 放进实例 `mods\`
+2. 在实例根新建 `automodpack\` 目录，放入 `automodpack-bootstrap.json`：
+
+   ```json
+   {
+     "origin": "sd-dt.github.io:443",
+     "serverName": "Azusa_march3_dt-26.3"
+   }
+   ```
+
+3. 启动游戏 —— 模组会读一次该文件并自动删除，随后按站点清单同步整合包
+4. 提示需要重启 → 重启即最新
+
+之后每次启动自动增量更新，无需再动文件。
+
+### 维护者发版流程
+
+1. 在实例里改完模组/配置，执行 `/automodpack generate export-http D:\pack-export`
+2. 把 `D:\pack-export` 里的 `head`、`journal`、`objects\` 整份覆盖进 `sd-dt.github.io` 仓库根（保留 `.nojekyll`）
+3. 提交并推送，Pages 自动重建（约 30 秒）
+4. 验证：`https://sd-dt.github.io/head` 的 `contentToken` 与本地 `head` 一致
+
+### 已验证
+
+- `/head`、`/journal`、`/objects/*` 全部 200；`head` 远端与本地 SHA256 完全一致
+- 25 个对象逐个探测均 200；抽检最大对象（24,791,172 B）下载后 sha1 与文件名一致
+- GitHub Pages 支持 `Range` 请求（206），符合 AutoModpack 原始 HTTP 客户端的分块续传需求
 
 1.21.11 的对应基准仓库后续另开。
 
