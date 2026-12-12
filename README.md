@@ -1,6 +1,13 @@
 # Azusa_march3_dt-26.3
 
-sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于验证「整合包自动同步」这一套流程。
+sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服务器特供。
+
+特别鸣谢
+
+- **March7thSuki** 帮助完成了最坐牢的版本转换工作 —— https://github.com/SukiMuelsyse
+- **MoMortis1917** 提供了 mo 改打印机、satella 等模组 —— https://github.com/MoMortis
+
+## 包内容
 
 - 服务器是纯净无模组服务器，本整合包只加强原版体验，全部模组都是客户端侧。
 - 包内共 **153 个模组**：125 个来自 Modrinth（走官方 CDN），28 个自制/非平台源模组直接内嵌在 `overrides/mods/`。
