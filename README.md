@@ -17,8 +17,8 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 | 贡献者 | 贡献 |
 |---|---|
-| [@sd-dt](https://github.com/sd-dt) | 整合包构建、自动同步静态站、自制模组（azusa / instance-mover / litematicafastmove / shutdownfix / flashbackfix） |
-| [@SukiMuelsyse](https://github.com/SukiMuelsyse) | 26.3 版本转换（最坐牢的那部分）、模组兼容性验证 |
+| [@sd-dt](https://github.com/sd-dt) | 整合包构建、模组兼容性验证、自动同步静态站、自制模组（azusa / instance-mover / litematicafastmove / shutdownfix / flashbackfix） |
+| [@SukiMuelsyse](https://github.com/SukiMuelsyse) | 26.3 版本转换、模组兼容性验证 |
 | [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 ## 怎么装
 
