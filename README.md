@@ -10,7 +10,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 ## 包内容
 
 - 服务器是纯净无模组服务器，本整合包只加强原版体验，全部模组都是客户端侧。
-- 包内共 **152 个模组**，全部内置在 `overrides/mods/`（`files: []`，零 CDN 下载项）。
+- 包内共 **153 个模组**，全部内置在 `overrides/mods/`（`files: []`，零 CDN 下载项，装完即玩）。
 - `config/` 561 个文件、材质包 11 个、光影 1 个、`options.txt`、`configureddefaults/`、`defaultconfigs/`。
 - MuoniumPlayer 的**全部原生件已内置**，首次启动不需要联网补件、也不需要重启游戏：
   - `config/muonium/native/skija/` —— Skija 渲染库（`skija.dll` / `icudtl.dat` / `skija.version`）
@@ -18,22 +18,42 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
   - `config/muonium/fonts/` —— 完整字体（Noto Sans KR bold/regular）
   - `config/muonium/libs/` —— LX 转译器（`closure-compiler-v20240317.jar`）
   - `config/muonium/smtc/` —— SMTC 组件
+- 包含自研模组 **maumm（Map's Auto Update Modpack）**：负责整合包模组自动更新，见下文。
 - 包含测试用空模组 **棍木（stickwood）**：没有任何游戏内容，只在日志里打一行版本号。
 
 ## 贡献者
 
 | 贡献者 | 贡献 |
 |---|---|
-| [@sd-dt](https://github.com/sd-dt) | 整合包构建、模组兼容性验证、自制模组（azusa / instance-mover / litematicafastmove / shutdownfix / flashbackfix） |
+| [@sd-dt](https://github.com/sd-dt) | 整合包构建、模组兼容性验证、自制模组（azusa / instance-mover / litematicafastmove / shutdownfix / flashbackfix / maumm） |
 | [@SukiMuelsyse](https://github.com/SukiMuelsyse) | 26.3 版本转换、模组兼容性验证 |
 | [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 
 ## 怎么装
 
-1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.7.mrpack`**（541.7 MB，完全离线完整包）。
-2. Prism Launcher / MultiMC：直接「导入整合包」；PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」。
-3. 启动即玩。材质包 / 光影已在包内 `options.txt` 里默认启用，模组 152 个全部就位，不需要再联网。
-4. 日志里应能看到 `[stickwood] 棍木 1.0.0 已加载`。
+1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.8.mrpack`**（567,989,037 B ≈ 541.7 MiB，完全离线完整包）。
+2. Prism Launcher / MultiMC：直接「导入整合包」；PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」；Axolotl / Modrinth App：`整合包 → 从文件安装`。
+3. 启动即玩。材质包 / 光影已在包内 `options.txt` 里默认启用，模组全部就位，不需要再联网。
+4. 日志里应能看到 `[stickwood] 棍木 1.0.0 已加载` 与 `[maumm] Map's Auto Update Modpack 0.1.0 启动`。
+
+### 启动器兼容性（重要）
+
+| 启动器 | 0.1.8 | 0.1.5 ~ 0.1.7 |
+|---|---|---|
+| PCL2 / Prism / MultiMC | 可以装 | 可以装（PCL 容忍 BOM） |
+| Axolotl（美西螈）/ Modrinth App 系 | 可以装 | 提示「整合包数据无效」 |
+
+原因：0.1.5–0.1.7 的 `modrinth.index.json` 带 UTF-8 BOM（`EF BB BF`），而 Modrinth App 系的解析是 `serde_json::from_str`，遇到 BOM 直接报 `expected value at line 1 column 1`，于是整包被判无效。0.1.4 与 0.1.8 的清单无 BOM，可正常安装。
+
+## 自动更新（maumm）
+
+从 0.1.8 开始，包内自带自研模组 **maumm（Map's Auto Update Modpack）**：
+
+- 启动时拉取 `https://sd-dt.github.io/pack/manifest.json`，把 `mods/` 里每个 jar 的 SHA-256 与清单比对
+- 有差异就下载到 `maumm/incoming/` 并校验，游戏内聊天栏提示「有 N 个模组待更新」
+- 退出游戏后由独立助手进程落地（避开 Windows 文件占用），再进游戏即最新
+- **只动 `mods/`**：config、材质包、光影、存档、你自己装的模组一概不碰
+- 模组菜单里点 maumm 的设置页可改清单地址、开关同步、立即检查一次（结果写 `maumm/maumm.log`）
 
 ## 更新方式
 
@@ -46,22 +66,14 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | 文件 | 说明 |
 |---|---|
 | `modrinth.index.json` | Modrinth 格式清单（`files: []`，零 CDN 下载项） |
-| Release 附件 | `v0.1.7` 完整包（`overrides/` 含 152 个模组 + config + 材质包 + 光影 + `options.txt`） |
+| Release 附件 | `v0.1.8` 完整包（`overrides/` 含 153 个模组 + config + 材质包 + 光影 + `options.txt`） |
 
 ## 版本
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| 0.1.7 | 2026-12-12 | **当前版本 · 完全离线**（541.7 MB）。152 模组 + config + 材质包 + 光影 + MuoniumPlayer 全部原生件；**不含 AutoModpack**，游戏不会自行删改 `mods/` |
-| 0.1.6 | 2026-12-12 | 内置 MuoniumPlayer 全部原生件（545.2 MB），仍含 AutoModpack |
-| 0.1.5 | 2026-12-12 | 内置 Skija 渲染库（487.7 MB），仍含 AutoModpack |
-| 0.1.4 | 2026-12-12 | 首个完全离线完整包（477.7 MB），仍含 AutoModpack |
-## 自动更新（maumm）
-
-从 0.1.8 开始，包内自带自研模组 **maumm（Map's Auto Update Modpack）**：
-
-- 启动时拉取 `https://sd-dt.github.io/pack/manifest.json`，把 `mods/` 里每个 jar 的 SHA-256 与清单比对
-- 有差异就下载到 `maumm/incoming/` 并校验，游戏内聊天栏提示「有 N 个模组待更新」
-- 退出游戏后由独立助手进程落地（避开 Windows 文件占用），再进游戏即最新
-- **只动 `mods/`**：config、材质包、光影、存档、你自己装的模组一概不碰
-- 模组菜单里点 maumm 的设置页可改清单地址、开关同步、立即检查一次（结果写 `maumm/maumm.log`）
+| 0.1.8 | 2026-12-12 | **当前版本 · 完全离线**（567,989,037 B）。153 模组（+ maumm 0.1.0 自动更新）+ config + 材质包 + 光影 + MuoniumPlayer 全部原生件；清单无 BOM，所有启动器可装 |
+| 0.1.7 | 2026-12-12 | 移除 AutoModpack（541.7 MiB）。清单带 BOM，Axolotl / Modrinth App 系会报「整合包数据无效」 |
+| 0.1.6 | 2026-12-12 | 内置 MuoniumPlayer 全部原生件（545.2 MiB），仍含 AutoModpack |
+| 0.1.5 | 2026-12-12 | 内置 Skija 渲染库（487.7 MiB），仍含 AutoModpack |
+| 0.1.4 | 2026-12-12 | 首个完全离线完整包（477.7 MiB），仍含 AutoModpack |
