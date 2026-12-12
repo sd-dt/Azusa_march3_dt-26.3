@@ -139,3 +139,12 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 体积：0.1.5 → 0.1.6：487.7 MB → **545.2 MB**（条目 710 → 730），压缩后净增 57.5 MB。
 - 校验：`config` 561 文件、`mods` 153、`resourcepacks` 11、`shaderpacks` 1；包内无 `backend.log`、无 `cache/` 残留。
 - SHA256 `1C62CD0777311CD31A719E20A8CD35FA33B8F42A06AB316A8F6A792B9699E2E2`。
+## 0.1.7：移除 AutoModpack（彻底解决「模组被清空」）
+- 实测证据（`versions\26.3test2\logs\latest.log`）：
+  - `Prepared update changes: 0 changed, 151 removed`
+  - `The update is blocked by paths held open by other processes: BadOptimizations-3.0.2-26.1-4.jar ... 150 paths are held open`
+- 机制：AutoModpack 只承认自己通过对象库装进去的文件，`.mrpack` 直接铺进 `mods/` 的 151 个 jar 被判为「待删」；删除时游戏正占用这些 jar → 事务 `DEFERRED_LOCKED` → 退出后 helper 继续删 → `mods/` 被清空（只剩它自己的 jar / 之后补回的一两个）。
+- 与「下载即用」目标直接冲突：全量包 + AutoModpack 不能共存。取舍：保留全量包，移除 AutoModpack。
+- 0.1.7 = 0.1.6 − `overrides/mods/automodpack-5.0.0-rc.8.jar` − `overrides/automodpack/`；`mods` 152、`config` 561、其余不变；541.7 MB / 728 条目。
+- SHA256 `81D8BB1C030E85D6112D403D1A2EE2A36FFA0B589C2E49BEDEE3F1CC9CE45175`。
+- 更新方式改为「下载新版 .mrpack 覆盖导入」，`saves/` 与玩家自装模组不受影响。
