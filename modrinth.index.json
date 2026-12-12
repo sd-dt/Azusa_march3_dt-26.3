@@ -1,12 +1,14 @@
 {
-  "formatVersion": 1,
-  "game": "minecraft",
-  "versionId": "0.1.4",
-  "name": "Azusa_march3_dt-26.3",
-  "summary": "完整包：153 个模组 + config + 材质包 + 光影全部内置，安装后无需再联网拉模组。",
-  "files": [],
-  "dependencies": {
-    "minecraft": "26.3",
-    "fabric-loader": "0.20.1"
-  }
+    "formatVersion":  1,
+    "game":  "minecraft",
+    "versionId":  "0.1.9",
+    "name":  "Azusa_march3_dt-26.3",
+    "summary":  "Azusa march3 dt 26.3 完整离线包（153 模组 + config + 材质包 + 光影）",
+    "files":  [
+
+              ],
+    "dependencies":  {
+                         "minecraft":  "26.3",
+                         "fabric-loader":  "0.20.1"
+                     }
 }

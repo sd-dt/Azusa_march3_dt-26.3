@@ -182,3 +182,11 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 1. 写 `modrinth.index.json` 一律用 `[System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding($false)))`
 2. 打完包立刻验证：`[System.IO.Compression.ZipFile]` 取出该条目，首三字节不得是 `EF BB BF`，首字符必须是 `{`
 3. 同时检查 `formatVersion` 为数字 `1`、`game` 为 `"minecraft"`、`dependencies` 含 `minecraft` 与 `fabric-loader`（Axolotl 在 `install_mrpack.rs:1083` 会硬校验 `pack.game == "minecraft"`）
+
+## 0.1.9（2026-12-13）
+- 152 模组（移除 MuoniumPlayer 与其原生件；移除调试件 exitdiag-1.0.0.jar——它把 dump 路径写死成 march2）
+- maumm 0.1.6：主菜单右上角「整合包更新 (N)」按钮，点「立即应用并退出游戏」→ Minecraft.stop() → 退出后 helper 落地 → 再进即最新
+- instance-mover 1.1.9（首启必弹 + 同步询问页 + firstRunDone 正确置位）、guiscaleoddfix 1.0.0（强制 Unicode 字体下保留奇数 GUI 缩放）
+- 体积 472,802,975 B / 702 条目 / SHA256 8108780D78D8BD5635CB94B44F4C349BAF4EF8EC4485875A21D20FFEBA0E16AF
+- 打包校验：index 首字节 123（无 BOM）、files 为空数组、game=minecraft、dependencies 含 26.3 与 fabric-loader 0.20.1、条目时间 1980-02-01
+- 自测：解包到全新实例 versions\test-019 → Loading 350 mods、mods=152、maumm 报「清单版本 0.2.8，条目 152 / 已是最新」，remove 列表把 exitdiag 正确停用

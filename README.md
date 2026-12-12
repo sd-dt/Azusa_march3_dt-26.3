@@ -10,14 +10,9 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 ## 包内容
 
 - 服务器是纯净无模组服务器，本整合包只加强原版体验，全部模组都是客户端侧。
-- 包内共 **153 个模组**，全部内置在 `overrides/mods/`（`files: []`，零 CDN 下载项，装完即玩）。
-- `config/` 561 个文件、材质包 11 个、光影 1 个、`options.txt`、`configureddefaults/`、`defaultconfigs/`。
-- MuoniumPlayer 的**全部原生件已内置**，首次启动不需要联网补件、也不需要重启游戏：
-  - `config/muonium/native/skija/` —— Skija 渲染库（`skija.dll` / `icudtl.dat` / `skija.version`）
-  - `config/muonium/qishui-backend/` —— 点歌后端（`qishui-backend.exe` 等 14 个文件）
-  - `config/muonium/fonts/` —— 完整字体（Noto Sans KR bold/regular）
-  - `config/muonium/libs/` —— LX 转译器（`closure-compiler-v20240317.jar`）
-  - `config/muonium/smtc/` —— SMTC 组件
+- 包内共 **152 个模组**，全部内置在 `overrides/mods/`（`files: []`，零 CDN 下载项，装完即玩）。
+- `config/` 535 个文件、材质包 11 个、光影 1 个、`options.txt`、`configureddefaults/`、`defaultconfigs/`。
+- **已移除 MuoniumPlayer**（其原生库体积大、且会弹更新提示顶掉其它界面），整合包不再包含它。
 - 包含自研模组 **maumm（Map's Auto Update Modpack）**：负责整合包模组自动更新，见下文。
 - 包含测试用空模组 **棍木（stickwood）**：没有任何游戏内容，只在日志里打一行版本号。
 
@@ -31,14 +26,14 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 ## 怎么装
 
-1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.8.mrpack`**（567,989,037 B ≈ 541.7 MiB，完全离线完整包）。
+1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.9.mrpack`**（472,802,975 B ≈ 450.9 MiB，完全离线完整包）。
 2. Prism Launcher / MultiMC：直接「导入整合包」；PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」；Axolotl / Modrinth App：`整合包 → 从文件安装`。
 3. 启动即玩。材质包 / 光影已在包内 `options.txt` 里默认启用，模组全部就位，不需要再联网。
-4. 日志里应能看到 `[stickwood] 棍木 1.0.0 已加载` 与 `[maumm] Map's Auto Update Modpack 0.1.0 启动`。
+4. 日志里应能看到 `[maumm] 清单版本 0.2.8，条目 152` 与 `[maumm] Map's Auto Update Modpack 0.1.6 启动`。
 
 ### 启动器兼容性（重要）
 
-| 启动器 | 0.1.8 | 0.1.5 ~ 0.1.7 |
+| 启动器 | 0.1.8 / 0.1.9 | 0.1.5 ~ 0.1.7 |
 |---|---|---|
 | PCL2 / Prism / MultiMC | 可以装 | 可以装（PCL 容忍 BOM） |
 | Axolotl（美西螈）/ Modrinth App 系 | 可以装 | 提示「整合包数据无效」 |
@@ -72,7 +67,8 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| 0.1.8 | 2026-12-12 | **当前版本 · 完全离线**（567,989,037 B）。153 模组（+ maumm 0.1.0 自动更新）+ config + 材质包 + 光影 + MuoniumPlayer 全部原生件；清单无 BOM，所有启动器可装 |
+| 0.1.9 | 2026-12-13 | **当前版本 · 完全离线**（472,802,975 B ≈ 450.9 MiB）。152 模组（maumm 0.1.6 主菜单「整合包更新」按钮、instance-mover 1.1.9、guiscaleoddfix 1.0.0）+ config 535 + 材质包 11 + 光影 1；移除 MuoniumPlayer 与调试件 exitdiag |
+| 0.1.8 | 2026-12-12 | 153 模组（+ maumm 0.1.0 自动更新）+ MuoniumPlayer 全部原生件（541.7 MiB）；清单无 BOM，所有启动器可装 |
 | 0.1.7 | 2026-12-12 | 移除 AutoModpack（541.7 MiB）。清单带 BOM，Axolotl / Modrinth App 系会报「整合包数据无效」 |
 | 0.1.6 | 2026-12-12 | 内置 MuoniumPlayer 全部原生件（545.2 MiB），仍含 AutoModpack |
 | 0.1.5 | 2026-12-12 | 内置 Skija 渲染库（487.7 MiB），仍含 AutoModpack |
