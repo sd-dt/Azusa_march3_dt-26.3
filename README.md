@@ -22,18 +22,20 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 ## 怎么装
 
-1. 在 Release 里下载 **`Azusa_march3_dt-26.3-1.0.3.mrpack`**（**必须 1.0.1 及以上**，1.0.0 不含自动同步）
+1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.4.mrpack`**（477.7 MB，**完整包**：153 个模组 + config + 材质包 + 光影全部内置，安装后不再联网拉模组）
+   - 整合包内 `files: []`，不含任何 CDN 下载项，PCL 只需要下载这一个文件
+   - 包内自带 AutoModpack 与 bootstrap，装完即可自动同步
 2. Prism Launcher / MultiMC / ATLauncher：直接「导入整合包」
    PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」
 3. 启动一次，日志里应能看到 `[stickwood] 棍木 1.0.0 已加载`
-4. 1.0.1 起**装完即自动同步**：包内已带 AutoModpack 与 utomodpack/automodpack-bootstrap.json，首次启动自动连 https://sd-dt.github.io 拉清单，之后每次启动增量更新。若提示需要重启，重启一次即成
+4. **装完即自动同步**：包内已带 AutoModpack 与 utomodpack/automodpack-bootstrap.json，首次启动自动连 https://sd-dt.github.io 拉清单，之后每次启动增量更新。若提示需要重启，重启一次即成
 
 ## 目录说明
 
 | 文件 | 说明 |
 |---|---|
-| `modrinth.index.json` | Modrinth 格式清单（125 个平台模组的 sha1/sha512 + 下载地址），可直接与上游对比 diff |
-| Release 附件 | 完整 `.mrpack`（含 `overrides/`：config、resourcepacks、shaderpacks、options.txt、28 个非平台模组） |
+| `modrinth.index.json` | Modrinth 格式清单（`files: []`，零 CDN 下载项） |
+| Release 附件 | `v0.1.4` 完整包（`overrides/` 含 153 个模组 + config + 材质包 + 光影 + options.txt） |
 
 ## 只想补同步功能？（PlayerKit）
 
@@ -43,7 +45,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 2. `automodpack\automodpack-bootstrap.json` → 你的实例 `automodpack\`（没有就新建，注意是「实例根/automodpack/」）
 3. 启动游戏，模组会读一次该文件并自动删除，然后按 `https://sd-dt.github.io` 上的清单同步整合包
 
-`automodpack-bootstrap.json` 必须同时有 `origin`、`endpoint`、`modpackId`、`connectionMode`；只有 `origin` 时它只记一条服务器、不会选中整合包（1.0.1 的坑，1.0.3 已修）。
+`automodpack-bootstrap.json` 必须同时有 `origin`、`endpoint`、`modpackId`、`connectionMode`；只有 `origin` 时它只记一条服务器、不会选中整合包（早期版本踩过的坑，当前版本已修）。
 ## 自测：确认自动同步在工作
 
 `棍木（stickwood）` 是**常驻自测模组，永久留在包体里**：它除了在日志里打一行
@@ -106,5 +108,4 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| 1.0.0 | 2026-12-12 | 首个基准包，153 模组，含棍木 1.0.0 |
-| 1.0.1 | 2026-12-12 | 内置 AutoModpack + bootstrap，开箱自动同步；模组内容与 1.0.0 相同 |
+| 0.1.4 | 2026-12-12 | **当前版本 · 完整包**（477.7 MB）。153 个模组 + config + 材质包 + 光影全部内置，`files: []` 零 CDN 下载项；自带 AutoModpack + bootstrap，装完即可自动更新模组 |

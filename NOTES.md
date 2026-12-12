@@ -106,3 +106,15 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 `Modrinth 整合包安装失败 → 下载额外文件失败 → 下载初始化失败 → 请输入含文件名的完整文件路径`（`System.ArgumentException`，`PCL.ModNet.LoaderDownload._Lambda$__13-2`）。
 影响版本：1.0.0 / 1.0.1 / 1.0.2；修复版本：1.0.3（`path = "mods/" + filename`，125 条全部非空、唯一、无重复）。
 自查命令：解包后读 `modrinth.index.json`，检查 `files[].path` 是否为空、是否唯一、basename 是否与 `downloads` 末端一致。
+## 0.1.4：改为完整包，删除全部薄包（2026-12-12）
+
+- 用户要求：整合包必须自带全部模组（不能靠装完再联网拉），此前 1.0.0–1.0.3 都是薄包（`files` 里 125 条 Modrinth CDN 项，`overrides/mods` 只有 28 个自制件）。
+- 新版 `0.1.4`：`modrinth.index.json` 的 `files: []`，全部内容进 `overrides/`
+  - `overrides/mods/` 153 个 jar / 435.5 MB（含 Flashback 191 MB）
+  - `overrides/config/` 534 个 / 20.3 MB（已排除 `config/muonium` 261 MB 缓存）
+  - `overrides/resourcepacks/` 11 个 / 49.1 MB、`overrides/shaderpacks/` 1 个 / 0.5 MB
+  - `overrides/options.txt`、`overrides/configureddefaults/`、`overrides/automodpack/automodpack-bootstrap.json`(168 B)
+- 产物：`Azusa_march3_dt-26.3-0.1.4.mrpack` 500,880,394 B（477.7 MB），SHA256 `45A1C5BF56582CAC6AFA1AE59FD330DDBAA34DF816FE833CD74A766DD7240081`，703 条目。
+- 已删除 release `v1.0.0`/`v1.0.1`/`v1.0.2`/`v1.0.3`（含 tag）与中间产物 `v2.0.0`，仓库只保留 `v0.1.4`。
+- 打包脚本仍为 `D:\1sd_dt\packs\_tmp\mrpack\build.ps1`（薄包流程），完整包用 staging `D:\1sd_dt\packs\_tmp\mrpack\full\` 重打包：`modrinth.index.json` 的 `versionId` 改版本号后按 `overrides/` 目录树 zip，条目时间戳统一 1980-02-01。
+- 注意：PCL2 装完整包时只下载这一个文件，不再访问 `cdn.modrinth.com`；`files: []` 是合法 Modrinth 格式（PCL 与 Prism 都能装）。
