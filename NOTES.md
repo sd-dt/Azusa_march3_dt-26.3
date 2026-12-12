@@ -8,3 +8,79 @@
 附件：`Azusa_march3_dt-26.3-1.0.0.mrpack`（104,092,358 B，sha256 a6a88d35fb6dea85bf3188a9bbb6e85869e9024a1ebf77583ee7984f246c1d90）
 
 自动同步（AutoModpack 静态托管到 https://sd-dt.github.io）随后接入。
+
+---
+
+## 贡献者署名（加第三个人时照抄这一节）
+
+GitHub 的 Contributors 头像区**只统计提交里的作者身份**，光把仓库权限设成 Write / Admin 不会让人出现在里面。两种署名方式：
+
+### 1) 直接以对方身份提交（头像立刻出现）
+
+关键是作者邮箱必须是**对方账号的 noreply 地址**，格式固定：
+
+```
+<GitHub 数字 id>+<login>@users.noreply.github.com
+```
+
+数字 id 用 API 取（别手抄，容易错）：
+
+```
+gh api users/<login> --jq .id
+```
+
+本项目已确认的两个：
+
+| 账号 | 数字 id | noreply 邮箱 |
+|---|---|---|
+| SukiMuelsyse（March7thSuki） | 367820234 | `367820234+SukiMuelsyse@users.noreply.github.com` |
+| MoMortis（PetraSM） | 302539263 | `302539263+MoMortis@users.noreply.github.com` |
+
+提交时用 `--author` 指定作者，committer 仍留自己（`git -c user.name/user.email` 那组）：
+
+```bash
+# 1. 先把对方要贡献的内容落到工作区（例如 credits/<名字>.md）
+git add credits/<名字>.md
+
+# 2. 作者给对方，committer 是自己
+git -c user.name='sd-dt' -c user.email='sd-dt@users.noreply.github.com' \
+    commit --author='<login> <<id>+<login>@users.noreply.github.com>' \
+    -m "contrib: 记录 <login> 的贡献（做了啥）"
+
+git push origin main
+```
+
+验证（两条都要过）：
+
+```bash
+# a) 提交页能按作者筛出来，且 HTTP 200
+curl -s -o /dev/null -w '%{http_code}\n' "https://github.com/sd-dt/Azusa_march3_dt-26.3/commits?author=<login>"
+# b) 提交页 HTML 里能搜到对方登录名
+curl -sL "https://github.com/sd-dt/Azusa_march3_dt-26.3/commit/<sha>" | grep -c '<login>'
+```
+
+### 2) 已有提交事后挂名（Co-authored-by）
+
+适合「提交已经存在、事后补署名」。在 commit message **末尾空一行**后加 trailer：
+
+```
+docs: 加贡献者章节
+
+Co-authored-by: SukiMuelsyse <367820234+SukiMuelsyse@users.noreply.github.com>
+Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
+```
+
+- 生效位置：提交页会并排显示所有共同作者头像
+- **不会**立刻进 Contributors 侧栏（实测：REST `/contributors` 仍只统计 author）
+- 想让它稳定进侧栏，还得走方式 1
+
+### 3) 最正宗的一条路
+
+把两人加成 Write 协作者（已完成，邀请在挂着），**他们接受邀请后自己提交**，之后所有提交都自然计入。上面两种只是「人不在场时先署上名」的替代方案。
+
+### 坑位
+
+- `<<<` here-string 是 bash 语法，PowerShell 里会报「缺少文件规范」→ commit message 先写进 `$env:TEMP\xxx.txt`，再 `git commit -F <file>`
+- PowerShell 5.1 的 `Get-Content -Raw` 默认按 GBK 解码 UTF-8 中文，`-match '中文'` 会误判为「没匹配」→ 一律用 `[System.IO.File]::ReadAllText($p, [System.Text.Encoding]::UTF8)`
+- Contributors 侧栏是缓存接口，刚推完可能还只显示旧数据，等几分钟到一小时；别据此判断失败
+- 数字 id 是**账号** id，不是仓库 id，也不是 commit 的 author id
