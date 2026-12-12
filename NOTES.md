@@ -118,3 +118,13 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 已删除 release `v1.0.0`/`v1.0.1`/`v1.0.2`/`v1.0.3`（含 tag）与中间产物 `v2.0.0`，仓库只保留 `v0.1.4`。
 - 打包脚本仍为 `D:\1sd_dt\packs\_tmp\mrpack\build.ps1`（薄包流程），完整包用 staging `D:\1sd_dt\packs\_tmp\mrpack\full\` 重打包：`modrinth.index.json` 的 `versionId` 改版本号后按 `overrides/` 目录树 zip，条目时间戳统一 1980-02-01。
 - 注意：PCL2 装完整包时只下载这一个文件，不再访问 `cdn.modrinth.com`；`files: []` 是合法 Modrinth 格式（PCL 与 Prism 都能装）。
+## 0.1.5：把 Skija 原生库打进包里（下载即用）
+- 现象：全新实例第一次启动时 MuoniumPlayer 的 SkijaHost 报 `Skija 原生库不可用 … config\muonium\native\skija 下面没有任何候选文件`，随后自己下载伴生包但需要「重启游戏后生效」；期间 Skia 渲染层被停用，主菜单只剩背景、按钮不绘制（看起来像卡死）。
+- 修复：把已验证可用的三件原生库直接放进 `overrides/config/muonium/native/skija/`：
+  - `windows/x64/skija.dll` 12,866,048 B
+  - `windows/x64/icudtl.dat` 10,468,208 B
+  - `windows/x64/skija.version` 8 B
+  - 另附 `LICENSE-Skia.txt` / `LICENSE-Skija.txt` / `NOTICE-Skija.txt` / `README.txt`
+- 效果：首次启动 `[MuoniumPlayer/SkijaNatives] 原生库最终走通：伴生包候选 windows/x64 · skija.dll · 0.143.17` 直接命中，不再需要二次重启，也不依赖玩家机联网拉伴生包。
+- 体积：0.1.4 → 0.1.5 增加 23.3 MB（477.7 MB → 487.7 MB），条目 703 → 710。
+- SHA256 `D3342461465E03D01021A36CF7DAD7D7F46676151ADB2F0E6203A405A1EEBB22`。
