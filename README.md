@@ -13,6 +13,13 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 - 包内共 **153 个模组**：125 个来自 Modrinth（走官方 CDN），28 个自制/非平台源模组直接内嵌在 `overrides/mods/`。
 - 其中包含测试用空模组 **棍木（stickwood）**：没有任何游戏内容，只在日志里打一行版本号，用来确认自动更新到底有没有把新版拉下来。
 
+## 贡献者
+
+| 贡献者 | 贡献 |
+|---|---|
+| [@sd-dt](https://github.com/sd-dt) | 整合包构建、自动同步静态站、自制模组（azusa / instance-mover / litematicafastmove / shutdownfix / flashbackfix） |
+| [@SukiMuelsyse](https://github.com/SukiMuelsyse) | 26.3 版本转换（最坐牢的那部分）、模组兼容性验证 |
+| [@MoMortis](https://github.com/MoMortis) | mo 改打印机、satella 等模组提供 |
 ## 怎么装
 
 1. 在 Release 里下载 `Azusa_march3_dt-26.3-1.0.0.mrpack`
