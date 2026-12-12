@@ -159,3 +159,26 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 实测闭环（26.3test2）：删 `stickwood-1.0.0-263.jar` → 启动检出 1 个 → 下载 → 聊天提示 → 关闭游戏 → helper 落地 → `mods=153`、pending 清空、`RESULT: OK`。
 - 产物：`Azusa_march3_dt-26.3-0.1.8.mrpack` 567,989,037 B / 729 条目 / SHA256 `F7D19FEC0C9C71B229A1CECA813983527B9A707BE6372C401B12A69C4BC5FE30`；jar `maumm-0.1.0.jar` 19,069 B。
 - maumm 目前只出 26.3 版（编译用 mojmap 26.3 + modmenu 21.0.3）；1.21.11 需按该版本映射另编。
+
+## 打包坑：modrinth.index.json 不能带 UTF-8 BOM（2026-12-13 实测）
+
+**症状**：用 Axolotl（美西螈）/ Modrinth App 安装 0.1.5 / 0.1.6 / 0.1.7 时弹出「整合包数据无效」（英文 `Modpack data invalid`），PCL2 与 Prism 却能装。
+
+**原因链**：
+- Axolotl 是 Modrinth App 的分支，客户端安装走 `packages/app-lib/src/api/pack/install_mrpack.rs`
+- 读清单：`read_entry_to_string(idx)` → `serde_json::from_str(&manifest)`（`install_mrpack.rs:2461-2462`、`1082-1084`），**没有剥 BOM**
+- serde_json 遇到 `EF BB BF` 报 `expected value at line 1 column 1` → 归入 `parse_error` / `pack_error` → 前端映射到 `app.action-bar.install.summary.invalid-modpack` = 「整合包数据无效」（`install-job-notifications.ts:343-351` 的 case 表）
+
+**实测证据**：
+| 版本 | index 首字节 | Axolotl |
+|---|---|---|
+| 0.1.4 | `7B`（`{`） | 可装 |
+| 0.1.5 / 0.1.6 / 0.1.7 | `EF BB BF 7B` | 整合包数据无效 |
+| 0.1.8 | `7B` | 可装 |
+
+**为什么会带上**：这几个版本的 index 是用 PowerShell `ConvertTo-Json` + `Set-Content`/`WriteAllText` 默认编码写的，Windows PowerShell 5.1 的 `Out-File`/`Set-Content` 默认带 BOM。
+
+**规矩（以后打包必须遵守）**：
+1. 写 `modrinth.index.json` 一律用 `[System.IO.File]::WriteAllText($path, $json, (New-Object System.Text.UTF8Encoding($false)))`
+2. 打完包立刻验证：`[System.IO.Compression.ZipFile]` 取出该条目，首三字节不得是 `EF BB BF`，首字符必须是 `{`
+3. 同时检查 `formatVersion` 为数字 `1`、`game` 为 `"minecraft"`、`dependencies` 含 `minecraft` 与 `fabric-loader`（Axolotl 在 `install_mrpack.rs:1083` 会硬校验 `pack.game == "minecraft"`）
