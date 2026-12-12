@@ -148,3 +148,14 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 0.1.7 = 0.1.6 − `overrides/mods/automodpack-5.0.0-rc.8.jar` − `overrides/automodpack/`；`mods` 152、`config` 561、其余不变；541.7 MB / 728 条目。
 - SHA256 `81D8BB1C030E85D6112D403D1A2EE2A36FFA0B589C2E49BEDEE3F1CC9CE45175`。
 - 更新方式改为「下载新版 .mrpack 覆盖导入」，`saves/` 与玩家自装模组不受影响。
+## 0.1.8 / maumm 0.1.0（2026-12-13）
+
+- 弃用 AutoModpack（它与「全量包」互斥：台账只认自己装的文件，会把 mrpack 铺进 mods 的 151 个 jar 全判外来并删除，见 0.1.7 说明）。
+- 自研 `maumm`（id `maumm`，name `Map's Auto Update Modpack`）：
+  - 引擎 `SyncEngine`：拉 JSON 清单 → 逐文件 SHA-256 比对 → 下载到 `maumm/incoming/*.part` → 校验 → 改名 → 写 `maumm/pending.json`；单个文件失败不影响其它文件。
+  - 落地 `Helper`：shutdown hook 用 `java.home/bin/java.exe -cp <自身jar> dev.sd_dt.maumm.Helper <gameDir> <pid>` 拉起独立进程，轮询父进程退出后 move 覆盖 `mods/`，写 `maumm/helper.log`。
+  - 配置 `config/maumm.json`：manifestUrl / enabled / checkOnStartup / notifyInChat；Mod Menu 设置页可改。
+- 站点：`https://sd-dt.github.io/pack/manifest.json`（153 条）+ `pack/mods/` 29 个自托管 jar（48.76 MB），其余 124 条走 Modrinth CDN。
+- 实测闭环（26.3test2）：删 `stickwood-1.0.0-263.jar` → 启动检出 1 个 → 下载 → 聊天提示 → 关闭游戏 → helper 落地 → `mods=153`、pending 清空、`RESULT: OK`。
+- 产物：`Azusa_march3_dt-26.3-0.1.8.mrpack` 567,989,037 B / 729 条目 / SHA256 `F7D19FEC0C9C71B229A1CECA813983527B9A707BE6372C401B12A69C4BC5FE30`；jar `maumm-0.1.0.jar` 19,069 B。
+- maumm 目前只出 26.3 版（编译用 mojmap 26.3 + modmenu 21.0.3）；1.21.11 需按该版本映射另编。
