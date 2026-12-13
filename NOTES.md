@@ -190,3 +190,24 @@ Co-authored-by: MoMortis <302539263+MoMortis@users.noreply.github.com>
 - 体积 472,802,975 B / 702 条目 / SHA256 8108780D78D8BD5635CB94B44F4C349BAF4EF8EC4485875A21D20FFEBA0E16AF
 - 打包校验：index 首字节 123（无 BOM）、files 为空数组、game=minecraft、dependencies 含 26.3 与 fabric-loader 0.20.1、条目时间 1980-02-01
 - 自测：解包到全新实例 versions\test-019 → Loading 350 mods、mods=152、maumm 报「清单版本 0.2.8，条目 152 / 已是最新」，remove 列表把 exitdiag 正确停用
+## maumm 0.2.8：资源同步（config / 材质包 / 光影）与站点托管
+- 新增通用版开关「同步 config / 材质包 / 光影」，默认 **关**（`config/maumm.json` 里 `syncAssets`）。开启后除模组外，还会补齐整合包里的 `config/`、`resourcepacks/`、`shaderpacks/`、`configureddefaults/`。
+- **兼容老版本 maumm**：模组清单 `pack/manifest.json` 的字段与每一个已有 URL 一字未改，资源清单另开 `pack/manifest-assets.json`（`{version, generated, base, files:[{path,sha256,size,url}]}`），资源对象放 `pack/assets/<相对游戏目录路径>`。老版本根本不读这个文件，所以升级/降级互不影响。
+- 代码侧细节：`SyncEngine` 只在 `Config.syncAssets` 为真时才去拉 `manifest-assets.json`（`assetsManifestUrl()` 由模组清单 URL 同级推导）；跳过 `mods/`、`config/maumm.json`、`maumm/` 前缀，保证不会覆盖玩家自己的 maumm 开关；下载进 `maumm/incoming-assets/<相对路径>`，校验 sha256 后写 `pending-assets.txt`，退出后由 helper 逐条落到游戏目录（先 `createDirectories` + 清只读 + `REPLACE_EXISTING`）。
+- 站点侧：547 个资源对象 / 69.85 MB（config 535、resourcepacks 11、shaderpacks 1、configureddefaults 1）。
+
+### 打包坑（重要）：资源对象必须按原始字节提交
+首次上传后实测 39 个文本资源（`.toml` / `.properties` / `.json` / `.ini` / `.txt`）报「资源校验失败，丢弃」，原因是仓库开启了 `core.autocrlf=true`，提交时把 CRLF 规范化成 LF，Pages 发的字节与清单里的 sha256 对不上（例：`config/c2me.toml` 本地 13,867 B / 服务器 13,570 B）。
+**修法**：仓库根加 `.gitattributes`
+```
+pack/assets/** -text
+pack/mods/**   -text
+```
+然后 `git rm -r --cached pack/assets` + `git add pack/assets` 重新以原始字节入索引（commit `9a161ca`）。修完抽查 `config/c2me.toml`、`config/iris.properties`、`config/jei/client/default/jei-client.ini` 三个文件，服务器 sha256 与清单逐字相同。
+**以后加任何二进制/配置资源进站点，先确认 `.gitattributes` 覆盖到了，再算 sha256 写清单。**
+
+### 实测（versions\26.3-Fabric 0.20.1，universal 0.2.8）
+- 打开 `syncAssets=true` 首轮：模组 1 项 + 资源 547 项 → 下载 508、失败 39（上述 CRLF 问题）
+- 修好 `.gitattributes` 后重启：`失败 0 项`，只补缺的 37 个
+- 两次累计 helper：`RESULT: OK 成功 398 项` + `RESULT: OK 成功 37 项`
+- 落地结果：`config` 535 文件、`resourcepacks` 11、`shaderpacks` 1 —— 与整合包内完全一致；`mods` 152 jar + 2 `.disabled`（通用版把自己停用、内置版接管）

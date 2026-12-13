@@ -47,8 +47,10 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 - 启动时拉取 `https://sd-dt.github.io/pack/manifest.json`，把 `mods/` 里每个 jar 的 SHA-256 与清单比对
 - 有差异就下载到 `maumm/incoming/` 并校验，游戏内聊天栏提示「有 N 个模组待更新」
 - 退出游戏后由独立助手进程落地（避开 Windows 文件占用），再进游戏即最新
-- **只动 `mods/`**：config、材质包、光影、存档、你自己装的模组一概不碰
+- **默认只动 `mods/`**：config、材质包、光影、存档、你自己装的模组一概不碰（只有通用版显式打开「同步 config / 材质包 / 光影」时才会补这些资源）
 - 模组菜单里点 maumm 的设置页可改清单地址、开关同步、立即检查一次（结果写 `maumm/maumm.log`）
+- 主菜单右上角会显示「整合包更新 (N)」按钮：点它 → 「立即应用」→ 显示同步进度条 → 全部同步完成后自动退出游戏并落地更新
+- 通用版（`maumm-universal`）额外有一个开关「同步 config / 材质包 / 光影」，**默认关闭**：打开后会连 `config/`、`resourcepacks/`、`shaderpacks/`、`configureddefaults/` 一起补齐（资源清单是独立的 `pack/manifest-assets.json`，不影响老版本 maumm）
 
 ## 更新方式
 
