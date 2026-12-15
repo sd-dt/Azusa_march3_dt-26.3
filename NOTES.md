@@ -211,3 +211,11 @@ pack/mods/**   -text
 - 修好 `.gitattributes` 后重启：`失败 0 项`，只补缺的 37 个
 - 两次累计 helper：`RESULT: OK 成功 398 项` + `RESULT: OK 成功 37 项`
 - 落地结果：`config` 535 文件、`resourcepacks` 11、`shaderpacks` 1 —— 与整合包内完全一致；`mods` 152 jar + 2 `.disabled`（通用版把自己停用、内置版接管）
+## 0.1.11（2026-12-15）
+- maumm 0.4.0：询问界面改成四选项（全包下载 / 仅模组部分 / 稍后再说 / 不再提示）；全包=模组 + config/材质包/光影（`SyncEngine.check(gameDir,true)`），仅模组=只动 mods/。0.3.1 起 Modrinth 原站速度 < `directMinKbps`（默认 300 KB/s）自动切自有服务器镜像 `http://43.142.104.206:18443/modrinth{path}`（站点文件走 `http://43.142.104.206:18443{path}`）。
+- 材质包 12：新增 `[26.3]§5§l【呆鹅·银狼】动态遐蝶融合包-精简.zip`（423,363 B，sha256 18134681…d76）到 staging `resourcepacks/` 与站点 `pack/assets/resourcepacks/`，`manifest-assets.json` 548 条。
+- `options.txt` 的 `resourcePacks` 默认启用项改为 `Azusa_march3_dt-26.3` 实例（march3 实例）那套：
+  `["vanilla","file/[眨眼补丁]FA+Player-vJE.zip","file/FA+Player-v1.1.zip","file/护眼大补丸1.19-26.3.zip","file/XK redstone display 26.3.0.zip","file/[26.3]§5§l【呆鹅·银狼】动态遐蝶融合包-精简.zip","file/§cCozyUI§b  §7v1.11 §0.zip","file/!江原绘景 无缝玻璃 通透 扩展包 2602A.zip","chesttracker:darkmode_texture","punchy:punchy"]`
+- 产物 `Azusa_march3_dt-26.3-0.1.11.mrpack` 473,251,922 B / 703 条目 / SHA256 `9702C7974EE5F81C29BDDB953942E011620F5527AF1BCD86ACC40ED558AE4CCE`；index 首字节 `7B`（无 BOM）。
+- 站点清单 0.4.2（maumm -> 0.4.0，remove + mods/maumm-pack-0.3.1.jar）；manifest-assets 548 条。
+- 同步更新自有服务器 /opt/dl/pack 的 manifest.json、manifest-assets.json、mods/maumm-pack-0.4.0.jar、assets/resourcepacks/呆鹅银狼.zip。

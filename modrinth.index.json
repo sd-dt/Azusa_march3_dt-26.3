@@ -1,14 +1,12 @@
 {
-    "formatVersion":  1,
-    "game":  "minecraft",
-    "versionId":  "0.1.9",
-    "name":  "Azusa_march3_dt-26.3",
-    "summary":  "Azusa march3 dt 26.3 完整离线包（153 模组 + config + 材质包 + 光影）",
-    "files":  [
-
-              ],
-    "dependencies":  {
-                         "minecraft":  "26.3",
-                         "fabric-loader":  "0.20.1"
-                     }
+  "formatVersion": 1,
+  "game": "minecraft",
+  "versionId": "0.1.11",
+  "name": "Azusa_march3_dt-26.3",
+  "summary": "TSL 服务器特供整合包（26.3 / Fabric），模组全内置，离线可装",
+  "files": [],
+  "dependencies": {
+    "minecraft": "26.3",
+    "fabric-loader": "0.20.1"
+  }
 }
