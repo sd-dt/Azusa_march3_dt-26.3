@@ -11,7 +11,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 - 服务器是纯净无模组服务器，本整合包只加强原版体验，全部模组都是客户端侧。
 - 包内共 **152 个模组**，全部内置在 `overrides/mods/`（`files: []`，零 CDN 下载项，装完即玩）。
-- `config/` 535 个文件、材质包 12 个、光影 1 个、`options.txt`、`configureddefaults/`、`defaultconfigs/`。
+- `config/` 535 个文件、材质包 11 个、光影 1 个、`options.txt`、`configureddefaults/`、`defaultconfigs/`。
 - **已移除 MuoniumPlayer**（其原生库体积大、且会弹更新提示顶掉其它界面），整合包不再包含它。
 - 包含自研模组 **maumm（Map's Auto Update Modpack）**：负责整合包模组自动更新，见下文。
 - 包含测试用空模组 **棍木（stickwood）**：没有任何游戏内容，只在日志里打一行版本号。
@@ -26,7 +26,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 ## 怎么装
 
-1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.11.mrpack`**（473,251,922 B ≈ 451.3 MiB，完全离线完整包）。
+1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.11.mrpack`**（472,865,420 B ≈ 451.0 MiB，完全离线完整包）。
 2. Prism Launcher / MultiMC：直接「导入整合包」；PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」；Axolotl / Modrinth App：`整合包 → 从文件安装`。
 3. 启动即玩。材质包 / 光影已在包内 `options.txt` 里默认启用，模组全部就位，不需要再联网。
 4. 日志里应能看到 `[maumm] 清单版本 0.4.2，条目 152` 与 `[maumm] Map's Auto Update Modpack 0.4.0 启动`。
@@ -63,13 +63,13 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | 文件 | 说明 |
 |---|---|
 | `modrinth.index.json` | Modrinth 格式清单（`files: []`，零 CDN 下载项） |
-| Release 附件 | `v0.1.11` 完整包（`overrides/` 含 152 个模组 + config + 材质包 12 + 光影 + `options.txt`） |
+| Release 附件 | `v0.1.11` 完整包（`overrides/` 含 152 个模组 + config + 材质包 11 + 光影 + `options.txt`） |
 
 ## 版本
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| 0.1.11 | 2026-12-15 | **当前版本 · 完全离线**（473,251,922 B ≈ 451.3 MiB）。maumm 0.4.0（询问界面四选项：全包下载 / 仅模组部分 / 稍后再说 / 不再提示；0.3.1 起 Modrinth 原站 < 300 KB/s 自动切自有服务器镜像 43.142.104.206:18443）、材质包 12（新增 呆鹅·银狼 动态遐蝶融合包-精简）、`options.txt` 默认启用项改为 march3 实例那套 |
+| 0.1.11 | 2026-12-15 | **当前版本 · 完全离线**（472,865,420 B ≈ 451.0 MiB）。maumm 0.4.0（询问界面四选项：全包下载 / 仅模组部分 / 稍后再说 / 不再提示；0.3.1 起 Modrinth 原站 < 300 KB/s 自动切自有服务器镜像 43.142.104.206:18443）；材质包 11；`options.txt` 默认启用项改为 march3 实例那套（缺的那个材质包没补进包，直接从列表去掉） |
 | 0.1.9 | 2026-12-13 | （472,802,975 B ≈ 450.9 MiB）。152 模组（maumm 0.1.6 主菜单「整合包更新」按钮、instance-mover 1.1.9、guiscaleoddfix 1.0.0）+ config 535 + 材质包 11 + 光影 1；移除 MuoniumPlayer 与调试件 exitdiag |
 | 0.1.8 | 2026-12-12 | 153 模组（+ maumm 0.1.0 自动更新）+ MuoniumPlayer 全部原生件（541.7 MiB）；清单无 BOM，所有启动器可装 |
 | 0.1.7 | 2026-12-12 | 移除 AutoModpack（541.7 MiB）。清单带 BOM，Axolotl / Modrinth App 系会报「整合包数据无效」 |
