@@ -219,3 +219,8 @@ pack/mods/**   -text
 - 产物 `Azusa_march3_dt-26.3-0.1.11.mrpack` 472,865,420 B / 702 条目 / SHA256 `9206DE81756F2ABC627E762A9DCFC868BDC13CCE70AC1A791B8360CD3D4CC9ED`；index 首字节 `7B`（无 BOM）。
 - 站点清单 0.4.2（maumm -> 0.4.0，remove + mods/maumm-pack-0.3.1.jar）。
 - 同步更新自有服务器 /opt/dl/pack 的 manifest.json、manifest-assets.json、mods/maumm-pack-0.4.0.jar。
+
+## 0.1.12（2026-12-16）
+- 用户指认 `versions\26.3azusa-test1\options.txt` 的 `resourcePacks` 才是正确列表 → staging `overrides/options.txt` 第 68 行整行替换（16 项），`incompatibleResourcePacks:[]`；options.txt 变为 15,245 B，sha256 `205455f0aa6eca8f11b1e1be0f73f99969e51380d72cf2badb3f575b444a7e8b`。
+- 站点 `pack/assets/options.txt` 同名覆盖；`pack/manifest-assets.json` 的 `options.txt` 条目 sha/size 同步为该值（files 548）；commit `0fd5d28` 已 push；自有服务器 `/opt/dl/pack/assets/options.txt` + `/opt/dl/pack/manifest-assets.json` 同步（HTTP 200 / 15245）。
+- 产物 `Azusa_march3_dt-26.3-0.1.12.mrpack` 472,865,714 B / 702 条目 / SHA256 `ADE29BE70118E551FE10D512B537E1AAA584776D9758B45E7172B3E4F2FA0D10`；index 299 B 无 BOM；`overrides/options.txt` 为新的 16 项 resourcePacks 行；mods 152 / resourcepacks 11。
