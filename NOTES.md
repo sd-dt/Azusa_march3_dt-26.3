@@ -224,3 +224,9 @@ pack/mods/**   -text
 - 用户指认 `versions\26.3azusa-test1\options.txt` 的 `resourcePacks` 才是正确列表 → staging `overrides/options.txt` 第 68 行整行替换（16 项），`incompatibleResourcePacks:[]`；options.txt 变为 15,245 B，sha256 `205455f0aa6eca8f11b1e1be0f73f99969e51380d72cf2badb3f575b444a7e8b`。
 - 站点 `pack/assets/options.txt` 同名覆盖；`pack/manifest-assets.json` 的 `options.txt` 条目 sha/size 同步为该值（files 548）；commit `0fd5d28` 已 push；自有服务器 `/opt/dl/pack/assets/options.txt` + `/opt/dl/pack/manifest-assets.json` 同步（HTTP 200 / 15245）。
 - 产物 `Azusa_march3_dt-26.3-0.1.12.mrpack` 472,865,714 B / 702 条目 / SHA256 `ADE29BE70118E551FE10D512B537E1AAA584776D9758B45E7172B3E4F2FA0D10`；index 299 B 无 BOM；`overrides/options.txt` 为新的 16 项 resourcePacks 行；mods 152 / resourcepacks 11。
+
+## 0.1.13（2026-12-29）
+- 以 0.1.12 mrpack 为底（脚本 `_tmp\build_march3_0113.py`）：移除 ItemPhysic（含被改过 Throw.enabled 的禁用版）、instance-mover 1.2.2、yuisync 0.1.2、maumm 0.4.2；加入 ItemPhysicLite（FABRIC v1.6.13 mc26.3）、instance-mover 1.2.3、yuisync 0.1.6、maumm 0.4.4（含 0.4.3 的“选完停止/只在主菜单弹”与 0.4.4 的“overlay 未结束不弹”修复）、mcedia 1.4.9（站点新版）。
+- 产物 `Azusa_march3_dt-26.3-0.1.13.mrpack` 472,859,763 B / 702 条目 / mods 152 / config 535 / resourcepacks 11 / shaderpacks 1 / options.txt / configureddefaults 1；SHA256 `0db6985d0640191c755497aca06e7982a4fa8be20243ed813c1f9d57742fd9c9`；index 无 BOM，versionId 0.1.13。
+- 与站点清单 0.4.9 逐条核对：152 个 mod 的 path/sha256 完全一致。
+- 站点 `pack/manifest.json` 0.4.9（maumm-pack-0.4.4.jar，replace 条目；remove 追加 ItemPhysic_v1.8.18 与 maumm-pack-0.4.2/0.4.3.jar；files 152，remove 33），站点与自有服务器 /opt/dl/pack 已同步。
