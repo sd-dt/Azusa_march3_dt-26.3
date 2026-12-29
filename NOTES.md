@@ -230,3 +230,10 @@ pack/mods/**   -text
 - 产物 `Azusa_march3_dt-26.3-0.1.13.mrpack` 472,859,763 B / 702 条目 / mods 152 / config 535 / resourcepacks 11 / shaderpacks 1 / options.txt / configureddefaults 1；SHA256 `0db6985d0640191c755497aca06e7982a4fa8be20243ed813c1f9d57742fd9c9`；index 无 BOM，versionId 0.1.13。
 - 与站点清单 0.4.9 逐条核对：152 个 mod 的 path/sha256 完全一致。
 - 站点 `pack/manifest.json` 0.4.9（maumm-pack-0.4.4.jar，replace 条目；remove 追加 ItemPhysic_v1.8.18 与 maumm-pack-0.4.2/0.4.3.jar；files 152，remove 33），站点与自有服务器 /opt/dl/pack 已同步。
+
+## 0.1.14（2026-12-29）
+- 投影打印机修复进主整合包：`mods/litematica-printer-EMT.jar` 由 EMT+261114（11,781,918 B，sha256 75762913278a37949f3eeb019a58a8b920cfbb15e0903bb517e9dee455c25b60）换成与 lite 1.0.4/1.0.5 相同的补丁版 EMT+261223（`_tmp\printer261223\printer-locked-261223.jar`，11,912,093 B，sha256 c7882807fa19d14bbdbde32453c986bb2b4bbbf8db27e52ab597125bbada50ea）。
+- 原因：litematica 0.29.2 的 `BlockModelRendererSchematic.shouldRenderModelSide` 是 5 参，打印机 `MixinBlockModelRendererSchematic.printer$renderFaceIfNeighborHidden` 多带一个 boolean → Mixin InvalidInjectionException 整个类加载失败 → 规划框只有框没有方块。补丁把 handler 描述符去掉 Z 并改 VarInsn 槽位（详见 `_tmp/printer261223/patch/PatchPrinter.java`）。
+- 产物 `Azusa_march3_dt-26.3-0.1.14.mrpack` 472,989,978 B / 702 条目 / mods 152 / 其余同 0.1.13；SHA256 `9925c85eeaa5025a914e89e4b2b082c20b1c825fa93877e598c77187ada28cfc`；index 无 BOM，versionId 0.1.14。
+- 站点清单 → 0.5.0：`pack/mods/litematica-printer-EMT.jar` 替换、manifest 该条 size 11912093 / sha256 c7882807…；commit d3118f4 push；自有服务器 /opt/dl/pack/manifest.json + mods/litematica-printer-EMT.jar 同步（HTTP 200，11912093 B）。
+- 备份原件：`_tmp\march3-printer-20261229\orig-litematica-printer-EMT-261114.jar`。

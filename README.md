@@ -26,7 +26,7 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 
 ## 怎么装
 
-1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.13.mrpack`**（472,859,763 B ≈ 451.0 MiB，完全离线完整包）。
+1. 在 [Releases](https://github.com/sd-dt/Azusa_march3_dt-26.3/releases/latest) 下载 **`Azusa_march3_dt-26.3-0.1.14.mrpack`**（472,989,978 B ≈ 451.1 MiB，完全离线完整包）。
 2. Prism Launcher / MultiMC：直接「导入整合包」；PCL2：把 `.mrpack` 拖进 PCL 窗口，或用「安装整合包 → 从本地文件」；Axolotl / Modrinth App：`整合包 → 从文件安装`。
 3. 启动即玩。材质包 / 光影已在包内 `options.txt` 里默认启用，模组全部就位，不需要再联网。
 4. 日志里应能看到 `[maumm] 清单版本 0.4.9，条目 152` 与 `[maumm] Map's Auto Update Modpack 0.4.4 启动`。
@@ -64,13 +64,14 @@ sd-dt 的 **Minecraft 26.3 / Fabric 0.20.1 客户端整合包**，用于 TSL 服
 | 文件 | 说明 |
 |---|---|
 | `modrinth.index.json` | Modrinth 格式清单（`files: []`，零 CDN 下载项） |
-| Release 附件 | `v0.1.13` 完整包（`overrides/` 含 152 个模组 + config + 材质包 11 + 光影 + `options.txt`） |
+| Release 附件 | `v0.1.14` 完整包（`overrides/` 含 152 个模组 + config + 材质包 11 + 光影 + `options.txt`） |
 
 ## 版本
 
 | 版本 | 日期 | 说明 |
 |---|---|---|
-| 0.1.13 | 2026-12-29 | **当前版本 · 完全离线**（472,859,763 B ≈ 451.0 MiB）。ItemPhysic → ItemPhysicLite（轻量版掉落物理，`ItemPhysicLite_FABRIC_v1.6.13_mc26.3.jar`）；instance-mover 1.2.3、yuisync 0.1.6、maumm 0.4.4（选完选项不再重复弹窗、资源重载期间不弹、让位 instance-mover 首问）、mcedia 1.4.9；152 模组 / config 535 |
+| 0.1.14 | 2026-12-29 | **当前版本 · 完全离线**（472,989,978 B ≈ 451.1 MiB）。投影打印机 `litematica-printer-EMT.jar` 换为 EMT+261223 补丁版：Mixin handler `printer$renderFaceIfNeighborHidden` 去掉多余的 boolean 参数（对齐 litematica 0.29.2 的 `shouldRenderModelSide` 5 参签名），修规划框只画框不画方块；其余同 0.1.13 |
+| 0.1.13 | 2026-12-29 | 完全离线（472,859,763 B ≈ 451.0 MiB）。ItemPhysic → ItemPhysicLite（轻量版掉落物理，`ItemPhysicLite_FABRIC_v1.6.13_mc26.3.jar`）；instance-mover 1.2.3、yuisync 0.1.6、maumm 0.4.4（选完选项不再重复弹窗、资源重载期间不弹、让位 instance-mover 首问）、mcedia 1.4.9；152 模组 / config 535 |
 | 0.1.12 | 2026-12-16 | 完全离线（472,865,714 B ≈ 451.0 MiB）。`options.txt` 的 `resourcePacks` 默认启用列表对齐 26.3azusa-test1 实例的正确列表（16 项：新增 护眼大补丸 / 江原绘景 / 眨眼补丁等，共 11 个材质包 + 2 个内置项）；`pack/manifest-assets.json` 补上 `options.txt` 条目，maumm 全包同步后自动启用材质包；maumm 0.4.2 |
 | 0.1.11 | 2026-12-15 | 完全离线（472,865,420 B ≈ 451.0 MiB）。maumm 0.4.0（询问界面四选项：全包下载 / 仅模组部分 / 稍后再说 / 不再提示；0.3.1 起 Modrinth 原站 < 300 KB/s 自动切自有服务器镜像 43.142.104.206:18443）；材质包 11；`options.txt` 默认启用项改为 march3 实例那套（缺的那个材质包没补进包，直接从列表去掉） |
 | 0.1.9 | 2026-12-13 | （472,802,975 B ≈ 450.9 MiB）。152 模组（maumm 0.1.6 主菜单「整合包更新」按钮、instance-mover 1.1.9、guiscaleoddfix 1.0.0）+ config 535 + 材质包 11 + 光影 1；移除 MuoniumPlayer 与调试件 exitdiag |
