@@ -243,3 +243,10 @@ pack/mods/**   -text
 - 修改：_tmp/maumm/src/dev/sd_dt/maumm/SyncEngine.java（资产规划段）、MaummClient.VERSION = "0.4.5"；uild_maumm.ps1 -Version 0.4.5 → _deploy/maumm/maumm-pack-0.4.5.jar 86,313 B sha256 a59d803abfacd464506facc6f7c162d23ed5de5fe951bd194b1bf4dc5ce0d813、maumm-universal-0.4.5.jar 86,368 B。
 - 离线自测 _tmp/maumm/tests/dev/sd_dt/maumm/AssetProtectTest.java（本地 HttpServer + 假清单）：场景一老玩家 options.txt / config/testmod.json 本地已有 → pending-assets 只有缺的 config/newfile.json 与 resourcepacks/testrp.zip，本地两文件未被改；场景二全新实例 4 个全补；场景三与整合包一致的不重复下载。ALL PASS。
 - 站点 pack/manifest.json 0.5.0 → 0.5.1（maumm-pack-0.4.5.jar 替换条目，remove 追加 maumm-pack-0.4.4.jar；files 152，remove 34），commit 91bf4e0 push；自有服务器 /opt/dl/pack/manifest.json + mods/maumm-pack-0.4.5.jar 同步（sha256 一致，HTTP 200 / 86313 B）。
+
+
+## 0.1.15（2026-12-31）
+- maumm 0.4.6（站点清单 0.5.2）：① SyncEngine.check 写出 pending 后立刻 `Helper.spawnIfPending(gameDir)` —— 落地助手在后台等游戏进程退出即落到 mods，玩家强杀游戏（关机钩子不跑）也能生效；② Helper 单实例 `FileLock`（`maumm/helper.lock`），关机钩子与提前拉起的两个助手不会互踩；③ Helper 等待父进程退出改为「等到进程真死」（上限 24 小时，超时直接退出不落地，不会在游戏还开着时动手）；④ 停用退役模组不再因同名的旧 `.disabled` 已存在而 `continue` 跳过（改为 `REPLACE_EXISTING` 覆盖）—— 修「自动更新 ItemPhysic→ItemPhysicLite 之后两个物理掉落模组同时加载、玩家丢不出物品」的冲突；⑤ 落地安装时顺手删除同名残留 `.disabled`。
+- 离线自测（`_tmp/helper_test046`）：死 pid 直接落地（旧 .disabled 存在也会被覆盖）；模拟游戏 JVM 拉起助手 → 游戏存活期间不动文件，退出后落地停用成功；同时起两个助手 → 第二个「已有另一个落地助手在运行，本进程退出」。
+- 产物 `Azusa_march3_dt-26.3-0.1.15.mrpack` 472,990,608 B / 702 条目 / mods 152 / 其余同 0.1.14（overrides 内 `maumm-pack-0.4.4.jar` 换成 `maumm-pack-0.4.6.jar`）；SHA256 `7b6173be18c8151b35e5c8ac055262e92a90e7667a66e04c81ce2b5b7e24e3dd`；index 无 BOM，versionId 0.1.15。
+- 站点 `pack/manifest.json` 0.5.1 → 0.5.2（maumm-pack-0.4.6.jar 替换条目，remove 追加 maumm-pack-0.4.5.jar；files 152，remove 35），commit 5a01b90 push；自有服务器 /opt/dl/pack/manifest.json（md5 59b4db02e470bf95dab95287f42c9811）+ mods/maumm-pack-0.4.6.jar（86,764 B）同步。
