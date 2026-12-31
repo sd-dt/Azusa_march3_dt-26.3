@@ -237,3 +237,9 @@ pack/mods/**   -text
 - 产物 `Azusa_march3_dt-26.3-0.1.14.mrpack` 472,989,978 B / 702 条目 / mods 152 / 其余同 0.1.13；SHA256 `9925c85eeaa5025a914e89e4b2b082c20b1c825fa93877e598c77187ada28cfc`；index 无 BOM，versionId 0.1.14。
 - 站点清单 → 0.5.0：`pack/mods/litematica-printer-EMT.jar` 替换、manifest 该条 size 11912093 / sha256 c7882807…；commit d3118f4 push；自有服务器 /opt/dl/pack/manifest.json + mods/litematica-printer-EMT.jar 同步（HTTP 200，11912093 B）。
 - 备份原件：`_tmp\march3-printer-20261229\orig-litematica-printer-EMT-261114.jar`。
+
+## maumm 0.4.5（站点清单 0.5.1，2026-12-31）
+- 修「整合包更新会重置玩家键位」：SyncEngine.check(gameDir, true) 资源段（全包下载 / 通用版同步开关共用的那条路径）对本地已存在的 options.txt 与 config/ 下文件一律不覆盖（只补本地缺的文件），resourcepacks / shaderpacks / configureddefaults 等照常同步并覆盖；日志输出「保留玩家本地配置 N 个（options.txt / config 已存在的不覆盖）」。
+- 修改：_tmp/maumm/src/dev/sd_dt/maumm/SyncEngine.java（资产规划段）、MaummClient.VERSION = "0.4.5"；uild_maumm.ps1 -Version 0.4.5 → _deploy/maumm/maumm-pack-0.4.5.jar 86,313 B sha256 a59d803abfacd464506facc6f7c162d23ed5de5fe951bd194b1bf4dc5ce0d813、maumm-universal-0.4.5.jar 86,368 B。
+- 离线自测 _tmp/maumm/tests/dev/sd_dt/maumm/AssetProtectTest.java（本地 HttpServer + 假清单）：场景一老玩家 options.txt / config/testmod.json 本地已有 → pending-assets 只有缺的 config/newfile.json 与 resourcepacks/testrp.zip，本地两文件未被改；场景二全新实例 4 个全补；场景三与整合包一致的不重复下载。ALL PASS。
+- 站点 pack/manifest.json 0.5.0 → 0.5.1（maumm-pack-0.4.5.jar 替换条目，remove 追加 maumm-pack-0.4.4.jar；files 152，remove 34），commit 91bf4e0 push；自有服务器 /opt/dl/pack/manifest.json + mods/maumm-pack-0.4.5.jar 同步（sha256 一致，HTTP 200 / 86313 B）。
